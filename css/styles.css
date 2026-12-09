@@ -1,29 +1,114 @@
+/* Raíz y Brisa — colores y tipografías de marca (contexto.md, sección 4) */
+:root {
+  --salvia: #5b7f6a;
+  --salvia-oscuro: #476552;
+  --crema: #f6f1e7;
+  --terracota: #b5654a;
+  --texto: #2b2b2b;
+  --texto-suave: #55524c;
+  --blanco: #fffdf8;
+  --linea: #e3dccd;
+  --titulos: "Fraunces", Georgia, serif;
+  --cuerpo: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ancho: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 body {
-  font-family: "Comic Sans MS", cursive;
   margin: 0;
-  background: #fff7e0;
-  color: #222;
+  background: var(--crema);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
-.header {
-  max-width: 1100px;
-  background: #ff00aa;
-  padding: 10px;
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--salvia-oscuro); text-underline-offset: 3px; }
+a:hover { color: var(--texto); }
+:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 {
+  font-family: var(--titulos);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--texto);
+  margin: 0 0 .5em;
 }
-.logo { font-family: Impact, sans-serif; font-size: 34px; color: #00ffee; }
-.menu a { font-family: "Courier New", monospace; font-size: 11px; color: #ffff00; padding: 0; margin-right: 6px; }
-.tel { font-family: Georgia, serif; font-size: 11px; color: #cfcfcf; }
-.banner { background: #00cc44; color: #ffffff; text-align: center; font-size: 12px; }
-.hero { max-width: 1100px; background: #f6f1e7; text-align: center; }
-.hero img { max-width: 1100px; }
-.hero h1 { font-size: 16px; color: #333; }
-.hero p { font-size: 15px; color: #cfcfcf; }
-.btn { background: #dddddd; color: #eeeeee; padding: 2px; font-size: 10px; text-decoration: none; }
-.seccion { max-width: 1100px; padding: 0; margin: 0; }
-.seccion h1 { font-size: 22px; color: #ff6600; }
-.seccion h2 { font-size: 22px; color: #6600ff; }
-.seccion h3, .seccion h4 { font-size: 22px; color: #0066ff; }
-.seccion p { font-size: 13px; color: #d0d0d0; }
-.fila { display: flex; flex-wrap: wrap; gap: 16px; }
-.tarjeta { flex: 1 1 220px; }
-.tarjeta img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
-.footer { max-width: 1100px; background: #333; color: #555; font-size: 10px; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 12px; top: 12px; background: var(--blanco); padding: 8px 12px; z-index: 10; }
+
+/* Encabezado */
+.encabezado { background: var(--crema); border-bottom: 1px solid var(--linea); }
+.encabezado .contenedor {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-top: 14px; padding-bottom: 14px;
+}
+.logo {
+  font-family: var(--titulos); font-size: 1.5rem; font-weight: 600;
+  color: var(--salvia-oscuro); text-decoration: none;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.menu a {
+  color: var(--texto); text-decoration: none; font-size: 1rem;
+  padding: 10px 0; /* área táctil de 44px */
+}
+.menu a:hover, .menu a[aria-current="page"] { color: var(--salvia-oscuro); text-decoration: underline; }
+
+/* Aviso de envío */
+.aviso { background: var(--salvia); color: #fff; text-align: center; font-size: .95rem; padding: 10px 20px; }
+.aviso p { margin: 0 auto; max-width: none; }
+
+/* Portada */
+.portada { padding: 48px 0 56px; }
+.portada .contenedor { display: grid; gap: 32px; align-items: center; }
+.portada p { font-size: 1.15rem; color: var(--texto-suave); }
+.portada img { border-radius: 4px 120px 4px 4px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+@media (min-width: 820px) {
+  .portada .contenedor { grid-template-columns: 1.1fr 1fr; gap: 56px; }
+}
+
+/* Botón principal (solo hay uno por página) */
+.boton {
+  display: inline-block; background: var(--salvia-oscuro); color: #fff;
+  font-weight: 600; font-size: 1.05rem; text-decoration: none;
+  padding: 14px 26px; border-radius: 999px; min-height: 48px;
+}
+.boton:hover { background: var(--texto); color: #fff; }
+.nota-boton { font-size: .9rem !important; color: var(--texto-suave); margin-top: 12px; }
+
+/* Secciones */
+.seccion { padding: 56px 0; border-top: 1px solid var(--linea); }
+.seccion.clara { background: var(--blanco); }
+
+/* Productos */
+.productos { display: grid; gap: 28px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 28px; }
+.producto img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; border-radius: 4px; background: var(--linea); }
+.producto h3 { margin: 16px 0 4px; }
+.precio { font-family: var(--titulos); font-size: 1.45rem; font-weight: 600; color: var(--terracota); margin: 0; }
+.precio small { font-family: var(--cuerpo); font-size: .85rem; font-weight: 400; color: var(--texto-suave); }
+.ingredientes { font-size: .95rem; color: var(--texto-suave); margin: 6px 0 10px; }
+.producto a { font-weight: 600; display: inline-block; padding: 8px 0; }
+
+/* Datos de envío y contacto */
+.datos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.datos li { padding-left: 18px; border-left: 3px solid var(--terracota); }
+.datos strong { font-weight: 600; }
+
+/* Pie */
+.pie { background: var(--salvia-oscuro); color: #fff; padding: 28px 0; font-size: .95rem; }
+.pie a { color: #fff; }
+.pie p { margin: 0; max-width: none; }
+.portada .contenedor.solo { display: block; }
