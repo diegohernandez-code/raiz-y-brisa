@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://raiz-y-brisa.vercel.app/sitemap.xml
