@@ -2,8 +2,8 @@
 
 Diego Emmanuel Hernández Arreola
 
-- Sitio en Vercel: https://raiz-y-brisa.vercel.app  <!-- cambiar si Vercel da otra URL -->
-- Repositorio: https://github.com/SU-USUARIO/raiz-y-brisa  <!-- cambiar -->
+- Sitio en Vercel: https://raiz-y-brisa.vercel.app
+- Repositorio: https://github.com/diegohernandez-code/raiz-y-brisa
 
 ---
 
