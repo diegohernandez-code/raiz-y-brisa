@@ -55,6 +55,7 @@ Lista hecha antes de cambiar nada, comparando el sitio contra `contexto.md`.
 33. Fotos de producto de 600×600 estiradas a 340×120: deformadas y sin proporción consistente.
 34. Varios botones genéricos en vez de un solo botón principal que diga qué pasa al pulsarlo.
 35. Código de prueba en `main.js` (`console.log`, función que pone el fondo rojo).
+36. Las fotos de producto son fondos de color, no fotos reales. contexto.md no trae fotos, así que no se pueden inventar: quedan en su lugar, con proporción 1:1, como [PENDIENTE] hasta que Lucía mande las suyas.
 
 ### Los tres problemas que más dinero o clientes le hacen perder a Lucía
 
@@ -66,17 +67,19 @@ Lista hecha antes de cambiar nada, comparando el sitio contra `contexto.md`.
 
 ## Parte 2. Mis skills
 
-> BORRADOR: reescribir con tus palabras y con los nombres exactos de las skills de tu agente.
+Mi agente fue Claude. Usé dos skills distintas.
 
 ### Skill 1: frontend-design (diseño)
-- **Qué le pedí:** rediseñar el sitio siguiendo la sección 4 de contexto.md: salvia #5b7f6a, crema #f6f1e7, terracota #b5654a, texto #2b2b2b, una serif para títulos y una sans para texto, mucho espacio y fotos con la misma proporción, y que funcionara en celular.
-- **Qué arregló:** cambió Comic Sans, Impact, Courier y Georgia por solo dos fuentes (Fraunces y Figtree); puso los colores de marca; dejó un solo botón principal ("Pedir por WhatsApp", con una nota de qué pasa al pulsarlo y el horario); fotos 1:1 sin deformar; un h1 por página; diseño que se acomoda a 390px sin desbordarse.
-- **Un problema que no vio:** puso el aviso de envío en blanco sobre salvia #5b7f6a. Se ve bien, pero al medir el contraste daba 4.48:1, abajo del 4.5:1 que se necesita para texto normal. Lo detecté calculando el contraste de cada par de colores y lo cambié a un salvia más oscuro (#476552, 6.46:1). Tampoco puede saber qué ingredientes tiene cada producto: contexto.md no lo dice, así que dejé "Ingredientes: [PENDIENTE]" en vez de dejar que los inventara.
+- **Qué le pedí:** rediseñar el sitio siguiendo la sección 4 de contexto.md (salvia #5b7f6a, crema #f6f1e7, terracota #b5654a, texto #2b2b2b; una serif para títulos y una sans para texto; mucho espacio; fotos con la misma proporción) y que funcionara en celular.
+- **Qué arregló:** cambió Comic Sans, Impact, Courier y Georgia por solo dos fuentes (Fraunces y Figtree), puso los colores de marca, dejó un solo botón principal ("Pedir por WhatsApp", con una nota de qué pasa al pulsarlo y el horario), fotos 1:1 sin deformar, un h1 por página y un diseño que se acomoda a 375px sin salirse de la pantalla.
+- **Un problema que no vio:** puso el aviso de envío en blanco sobre salvia #5b7f6a. Se veía bien, pero al medir el contraste daba 4.48:1, abajo del 4.5:1 mínimo para texto normal. Lo encontré calculando el contraste de cada par de colores y lo cambié a salvia oscuro #476552 (6.46:1), en el commit "Contraste".
 
-### Skill 2: SEO
-- **Qué le pedí:** revisar por qué Google no encontraría el sitio y corregirlo sin inventar datos.
-- **Qué arregló:** robots.txt, quitó el `noindex`, canonical y sitemap con la URL de Vercel, `lang="es-MX"`, títulos y descripciones con "Querétaro" y los productos, alt en las imágenes, JSON-LD de la tienda (teléfono, horario, ciudad) y de los tres productos con sus precios reales.
-- **Un problema que no vio:** puso el canonical, el sitemap y la imagen para compartir con `raiz-y-brisa.vercel.app`, pero no sabe cuál URL me dio Vercel. Si es otra, Google recibe un canonical a una página que no es la mía. Lo comprobé abriendo el sitio publicado y comparando la URL real con la del canonical y el sitemap. <!-- ajustar según lo que pasó -->
+### Skill 2: dataviz (gráficas)
+- **Qué le pedí:** una gráfica del margen de cada pedido con envío gratis, con los números de contexto.md, para explicarle a Lucía la decisión de la parte 3.
+- **Qué arregló:** hizo `img/margen-envio.svg`. Su validador de colores marcó que el salvia oscuro y la terracota de la marca casi no se distinguen para una persona daltónica (ΔE 6.4 en protanopia) y que el salvia oscuro "se lee gris". Por eso las barras que no llegan al 30% llevan rayas además del color, y cada barra dice "cumple" o "no llega": la gráfica no depende solo del color.
+- **Un problema que no vio:** el validador solo revisa colores, no el acomodo. En la primera versión, la etiqueta "Mínimo de Lucía: 30%" quedó encima del subtítulo y la línea punteada atravesaba el texto "no llega". Lo vi al abrir la imagen, moví la etiqueta y le puse fondo blanco al texto.
+
+Los arreglos de Google (robots.txt, noindex, canonical, sitemap, títulos, JSON-LD) los hizo Claude sin una skill de SEO, revisando el sitio contra contexto.md. Los comprobé en el sitio publicado: robots.txt permite indexar, el canonical coincide con https://raiz-y-brisa.vercel.app y las 10 rutas (páginas, CSS e imágenes) responden 200.
 
 ---
 
@@ -84,6 +87,8 @@ Lista hecha antes de cambiar nada, comparando el sitio contra `contexto.md`.
 
 Fórmula de contexto.md: margen = (precio − costo de producción − comisión − envío que paga el negocio) ÷ precio.
 Comisión de la pasarela = 3.5% del cobro + $3.
+
+![Margen por pedido con envío gratis](img/margen-envio.svg)
 
 ### Por producto, con envío gratis (el negocio paga $95)
 
