@@ -68,7 +68,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--salvia-oscuro); text-decoration: underline; }
 
 /* Aviso de envío */
-.aviso { background: var(--salvia); color: #fff; text-align: center; font-size: .95rem; padding: 10px 20px; }
+.aviso { background: var(--salvia-oscuro); color: #fff; text-align: center; font-size: .95rem; padding: 10px 20px; }
 .aviso p { margin: 0 auto; max-width: none; }
 
 /* Portada */
